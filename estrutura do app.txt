@@ -1,0 +1,13 @@
+src/
+│
+├── App.tsx
+│
+├── pages/
+│   ├── Tab1.tsx
+│   ├── Tab1.css
+│   ├── Tab2.tsx
+│   ├── Tab2.css
+│   ├── Tab3.tsx
+│   └── Tab3.css
+│
+└── components/

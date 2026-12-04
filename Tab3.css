@@ -1,0 +1,25 @@
+.perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.perfil ion-avatar {
+    width: 90px;
+    height: 90px;
+}
+
+.perfil h2 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.perfil p {
+    color: gray;
+}
+
+.icone-sobre {
+    font-size: 40px;
+    color: var(--ion-color-primary);
+}

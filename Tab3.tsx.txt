@@ -1,0 +1,112 @@
+import {
+  IonContent,
+  IonHeader,
+  IonPage,
+  IonTitle,
+  IonToolbar,
+  IonCard,
+  IonCardHeader,
+  IonCardContent,
+  IonCardTitle,
+  IonAvatar,
+  IonItem,
+  IonLabel,
+  IonIcon
+} from '@ionic/react';
+
+import {
+  person,
+  mail,
+  call,
+  carSport
+} from 'ionicons/icons';
+
+import './Tab3.css';
+
+const Tab3: React.FC = () => {
+
+  return (
+    <IonPage>
+
+      <IonHeader>
+        <IonToolbar color="primary">
+          <IonTitle>Contato</IonTitle>
+        </IonToolbar>
+      </IonHeader>
+
+      <IonContent fullscreen className="ion-padding">
+
+        <div className="perfil">
+
+          <IonAvatar>
+            <img
+              alt="Avatar do proprietário"
+              src="https://ionicframework.com/docs/img/demos/avatar.svg"
+            />
+          </IonAvatar>
+
+          <h2>Proprietário do veículo</h2>
+
+          <p>Meu perfil AutoCare</p>
+
+        </div>
+
+        <IonCard>
+
+          <IonCardHeader>
+            <IonCardTitle>Informações pessoais</IonCardTitle>
+          </IonCardHeader>
+
+          <IonCardContent>
+
+            <IonItem>
+              <IonIcon icon={person} slot="start" />
+              <IonLabel>Nome: Proprietário</IonLabel>
+            </IonItem>
+
+            <IonItem>
+              <IonIcon icon={mail} slot="start" />
+              <IonLabel>contato@email.com</IonLabel>
+            </IonItem>
+
+            <IonItem>
+              <IonIcon icon={call} slot="start" />
+              <IonLabel>(21) 99999-9999</IonLabel>
+            </IonItem>
+
+          </IonCardContent>
+
+        </IonCard>
+
+        <IonCard>
+
+          <IonCardHeader>
+            <IonCardTitle>Sobre o AutoCare</IonCardTitle>
+          </IonCardHeader>
+
+          <IonCardContent>
+
+            <IonIcon icon={carSport} className="icone-sobre" />
+
+            <p>
+              O AutoCare é um aplicativo desenvolvido
+              para auxiliar no controle das manutenções
+              preventivas de veículos.
+            </p>
+
+            <p>
+              Nosso objetivo é ajudar você a cuidar
+              melhor do seu automóvel.
+            </p>
+
+          </IonCardContent>
+
+        </IonCard>
+
+      </IonContent>
+
+    </IonPage>
+  );
+};
+
+export default Tab3;

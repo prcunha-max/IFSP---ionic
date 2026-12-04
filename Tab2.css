@@ -1,0 +1,19 @@
+.icone-servico {
+    font-size: 35px;
+    color: var(--ion-color-primary);
+}
+
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background-color: var(--ion-color-light);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.aviso ion-icon {
+    font-size: 25px;
+    color: var(--ion-color-primary);
+}
