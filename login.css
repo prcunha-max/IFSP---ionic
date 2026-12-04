@@ -1,0 +1,116 @@
+
+.login-content {
+    --background: #f4f7fb;
+}
+
+.login-container {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 25px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-logo {
+    font-size: 65px;
+    color: #1e5b96;
+}
+
+.login-header h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1e5b96;
+    margin: 10px 0;
+}
+
+.login-header p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.login-form {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.login-form h2 {
+    font-size: 24px;
+    color: #243447;
+    margin-bottom: 5px;
+}
+
+.login-form > p {
+    color: #667085;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.campo-login {
+    margin-bottom: 20px;
+}
+
+.campo-login strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #344054;
+}
+
+.campo-login ion-input {
+    --border-radius: 10px;
+    --highlight-color-focused: #1e5b96;
+}
+
+.campo-login ion-icon {
+    margin-right: 10px;
+    color: #667085;
+}
+
+.opcoes-login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-size: 12px;
+}
+
+.opcoes-login a,
+.cadastro-login a {
+    color: #1e5b96;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.botao-login {
+    margin-top: 15px;
+    --background: #1e5b96;
+    --border-radius: 10px;
+    height: 48px;
+    font-weight: bold;
+}
+
+.cadastro-login {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.cadastro-login p {
+    color: #667085;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #98a2b3;
+    font-size: 11px;
+}
