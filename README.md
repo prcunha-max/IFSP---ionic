@@ -13,6 +13,7 @@ Aplicativo Ionic + React + TypeScript para registrar utilizações do veículo e
 - Histórico de utilizações e manutenções.
 - Persistência com Capacitor Preferences e fallback para localStorage no navegador.
 - Notificações locais no Android quando um limite de manutenção é atingido ao finalizar uma utilização.
+- Integração Android com adaptadores ELM327 Bluetooth clássico (SPP/RFCOMM), listando dispositivos previamente pareados e lendo RPM, velocidade, temperatura e odômetro quando suportado.
 
 ## Requisitos
 
@@ -41,6 +42,21 @@ Para validar a versão de produção:
 npm run build
 ```
 
+## Integração ELM327 Bluetooth clássico (Android)
+
+A integração foi implementada com um plugin Capacitor nativo próprio, usando Bluetooth clássico SPP/RFCOMM. Ela não usa o plugin BLE, pois muitos ELM327 Bluetooth são dispositivos seriais clássicos.
+
+1. Instale o aplicativo no Android e pareie o ELM327 nas configurações Bluetooth do sistema (PIN comum em alguns modelos: `1234` ou `0000`; consulte o manual do adaptador).
+2. Abra a aba **OBD-II** no AutoCare e atualize os dispositivos pareados.
+3. Selecione o adaptador para conectar.
+4. Toque em **Atualizar** para ler RPM, velocidade e temperatura. O odômetro só aparece se o veículo oferecer o PID 01A6. Na tela de utilização, o botão “Importar hodômetro do OBD-II” tenta preencher os campos inicial/final automaticamente; se não houver suporte, digite a leitura do painel.
+
+O AutoCare não faz varredura de dispositivos não pareados nesta versão: o pareamento é realizado pelo Android. Isso evita solicitar permissão de busca Bluetooth sem necessidade.
+
+### Arquivos nativos da integração
+
+O código-fonte do plugin está em `native-android/`. Depois de criar a plataforma Android, copie `native-android/app/src/main/java/br/com/autocare/app/BluetoothSerialPlugin.java` para o mesmo caminho dentro de `android/app/src/main/java/` e use o `MainActivity.java` fornecido como base para registrar o plugin. Mescle as permissões do arquivo `native-android/app/src/main/AndroidManifest.xml` ao manifesto gerado pelo Capacitor.
+
 ## Como preparar para Android
 
 Depois de instalar as dependências:
@@ -48,6 +64,7 @@ Depois de instalar as dependências:
 ```bash
 npm install @capacitor/cli
 npx cap add android
+# Copie/mescle os arquivos de native-android conforme instruções acima
 npm run build
 npx cap sync android
 npx cap open android
@@ -77,6 +94,7 @@ Abra o projeto no Android Studio e execute em um emulador ou aparelho. A permiss
 ## Próximas melhorias recomendadas
 
 - Persistir uma viagem em andamento para que ela sobreviva ao fechamento do app.
+- Integrar leituras OBD em segundo plano com controle de consumo de bateria e reconexão automática.
 - Usar SQLite quando houver necessidade de consultas relacionais e maior volume de dados.
 - Implementar autenticação real e backup/sincronização.
 - Permitir vários veículos por usuário com seleção explícita do veículo ativo.
@@ -87,3 +105,12 @@ Abra o projeto no Android Studio e execute em um emulador ou aparelho. A permiss
 ## Observação técnica
 
 A aplicação usa `@capacitor/preferences` para persistência simples no dispositivo e `localStorage` como apoio no navegador. Para um produto com maior volume de dados, relatórios e relacionamentos, recomenda-se migrar a camada de persistência para SQLite.
+
+
+### Limitações da integração OBD-II
+
+- A comunicação foi preparada para ELM327 Bluetooth clássico SPP; adaptadores BLE ou Wi-Fi exigem outro transporte.
+- A leitura do odômetro usa o PID 01A6, que não está disponível em todos os veículos. O hodômetro manual continua sendo a fonte de referência quando esse PID não for suportado.
+- RPM (010C), velocidade (010D) e temperatura do líquido de arrefecimento (0105) também podem não estar disponíveis em alguns veículos.
+- A implementação lê os parâmetros sob demanda; ainda não registra telemetria continuamente nem calcula distância automaticamente em segundo plano.
+- Teste com o veículo estacionado. O aplicativo não substitui diagnóstico profissional e não deve ser usado para operar o telefone enquanto dirige.
